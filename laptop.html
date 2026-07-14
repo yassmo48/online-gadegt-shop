@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <TITLE>Laptops</TITLE>
+        <style>
+             body{
+font-family: Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+/* HEADER */
+
+header{
+background:#111;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+.products{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+padding:20px;
+}
+
+.card{
+background:white;
+width:220px;
+margin:15px;
+padding:15px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+.card img{
+width:100%;
+height:130px;
+object-fit:contain;
+}
+        </style>
+    </head>
+    <body>
+        <header>
+            <h2>Laptops💻</h2>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="laptop.html">Laptops</a>
+                <a href="#">Mobile</a>
+                <a href="#">Accessories</a>
+                <a href="#">Contact</a>
+            </nav>
+
+
+            <div class="controls">
+            <br>
+
+            Price: £0 -<span id="priceValue">200000</span>
+
+            <br>
+
+            <input type="range " min="1000" max="200000" value="200000" id="priceSlider" oninput="updatePrice()">
+
+            </div>
+        </header>
+        <div class= "products" id="products"></div>
+        <script>
+            
+             const data=[
+                {name:"HP XPS 14" ,price:379.00, type:"laptop", img:"https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcQOd7Zaj3LOu2aFVfz2aXBPcYQU374t2RlTJLxD52o-_bonKdmBUtLnkv13bhxVFMRAxj9Z6HjbZlw_BpmKVquDX3G63LJDhyoZlCa0DXkvNFGJ3QzhjuBm"},
+
+                { name: "Dell Pavillion Z4", price: 500.00, type:"laptop", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOz2lo4bxFfVrZtZzqhyi02pktSre4HPuKmA&s" },
+
+                { name: "Macbook Air  Max", price:700 , type:"laptop", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-g6ZWExP8t8Xl2bG0E4cM4mxjJYZ525ZrLQ&s" },
+                 ];
+
+
+                 let cart=[];
+
+                 function renderProducts(filterPrice= 200000){
+                    const container=document.getElementById("products");
+                    container.innerHtml = "";
+
+
+
+                    data 
+                    filter(p => p.price <= filterPrice)
+                    .forEach( p => {
+                        container.innerHTML += `
+                        <div class="card">
+            <img src="${p.img}">
+            <h3>${p.name}</h3>
+            <p>£${p.price}</p>
+
+            <button onclick="configure('${p.name}')">
+                Configure
+            </button>
+
+            <button onclick="addToCart(${p.price})">
+                add To Cart
+            </button>
+        </div>
+        `;
+                    });
+                 }
+
+        function updatePrice(){
+                priceValue.innerText = priceSlider.value;
+                filterProducts();
+            }
+
+            function addToCart(price){
+                cartTotal += price;
+                total.innerText= cartTotal;
+            }
+        
+            function configure(name) {
+    alert("Configuring " + name);
+}
+                
+        
+
+            
+        
+        </script>
+    </body>
+</html>
